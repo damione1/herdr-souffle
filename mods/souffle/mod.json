@@ -1,0 +1,9 @@
+{
+  "place": "bottom",
+  "size": 34,
+  "title": "Soufflé",
+  "palette": [
+    { "title": "Dictate to this agent", "command": "souffle.toggle", "group": "Soufflé", "words": "voice speech microphone dictation souffle" },
+    { "title": "Cancel dictation", "command": "souffle.cancel", "group": "Soufflé", "words": "voice speech discard souffle" }
+  ]
+}
