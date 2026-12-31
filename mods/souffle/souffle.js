@@ -17,9 +17,9 @@ export async function findSouffle() {
   throw new Error(old ? "This Soufflé is too old. Update it to dictate from Herdr." : `Soufflé is not installed. Run: ${INSTALL}`);
 }
 
-export const dictate = (souffle) => exec(souffle, ["--dictate"], { timeout: LONGEST_DICTATION });
-export const stop = (souffle) => exec(souffle, ["--dictate-stop"]);
-export const cancel = (souffle) => exec(souffle, ["--dictate-cancel"]);
+export const dictate = (souffle) => exec(souffle, ["dictate", "start"], { timeout: LONGEST_DICTATION });
+export const stop = (souffle) => exec(souffle, ["dictate", "stop"]);
+export const cancel = (souffle) => exec(souffle, ["dictate", "cancel"]);
 
 /** hc waits up to a minute for a draft the person is typing. */
 export const send = (address, text) => exec("hc", ["send", address, "--", text], { timeout: 90_000 });

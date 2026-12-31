@@ -1,4 +1,4 @@
-// First Soufflé release that has --dictate. Older ones open their window instead.
+// First Soufflé release that has `souffle dictate`. Older ones open their window instead.
 export const MIN_VERSION = "0.24.0";
 export const INSTALL = "brew install --cask damione1/tap/souffle";
 
@@ -7,13 +7,13 @@ const REASONS = {
   3: "Soufflé is not running. Open it and try again.",
   4: "This Soufflé is too old. Update it to dictate from Herdr.",
   5: "Soufflé does not let other apps start a dictation. Allow it in Settings, System.",
-  6: "Soufflé is already recording.",
+  6: "Soufflé is already recording, or transcribing a file.",
   8: "Nothing was heard.",
   9: "The Mac went to sleep. The text is in Soufflé's history.",
 };
 const CANCELLED = 7;
 
-/** What a finished `souffle --dictate` means. */
+/** What a finished `souffle dictate start` means. */
 export function dictationResult({ code, stdout }) {
   if (code === CANCELLED) return { kind: "cancelled" };
   if (code !== 0) return { kind: "failed", reason: REASONS[code] ?? REASONS[1] };

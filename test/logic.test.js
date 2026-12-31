@@ -23,7 +23,7 @@ test("each refusal has its own sentence, and an unknown code still has one", () 
   assert.ok(dictationResult({ code: 42, stdout: "" }).reason);
 });
 
-test("only releases with --dictate are called", () => {
+test("only releases with the dictate commands are called", () => {
   assert.equal(supports("0.23.1"), false);
   assert.equal(supports("0.24.0\n"), true);
   assert.equal(supports("1.0.0"), true);

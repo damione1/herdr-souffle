@@ -37,7 +37,7 @@ Your Soufflé shortcut also stops the dictation.
 
 ## What it runs
 
-The mod reads Soufflé's version, then runs `souffle --dictate`, `--dictate-stop` or `--dictate-cancel`, and `hc send`. It makes no network request and stores nothing.
+The mod reads Soufflé's version, then runs `souffle dictate start`, `stop` or `cancel`, and `hc send`. It makes no network request and stores nothing.
 
 ## Development
 
