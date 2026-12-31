@@ -66,6 +66,6 @@ test("a shortcut finds its conversation, or says why not", () => {
 });
 
 test("only a certain refusal says that nothing was sent", () => {
-  for (const code of [3, 10, 11]) assert.match(sendFailure(target, code), /Nothing was sent/);
+  for (const code of [3, 10, 11, 126, 127]) assert.match(sendFailure(target, code), /Nothing was sent/);
   for (const code of [1, 124, null]) assert.match(sendFailure(target, code), /Look before/);
 });

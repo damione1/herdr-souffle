@@ -31,7 +31,7 @@ Keep one copy of the bar in a layout. A key reaches every copy that is shown.
 
 Wait for the red dot before you speak. The same key pressed before the dot calls the start off.
 
-To tie a number, go to the agent, click the number at the right of the bar, then "Use". The same place frees it. The number stays with that terminal: it survives a restart of the agent or of the window, and ends when the terminal is closed.
+To tie a number, go to the agent, click the number at the right of the bar, then "Use". The same place frees it. The number stays with that terminal: it survives a restart of the agent there, and ends when the terminal is closed.
 
 Your Soufflé shortcut also stops the dictation.
 
@@ -57,3 +57,5 @@ herdr-app check mods/souffle
 ```
 
 The tests use a fake Soufflé and a fake `hc` from `test/fakes`. They never open a microphone.
+
+Do not save a file of the installed mod during a dictation: Herdr reloads the bar, which then forgets the dictation. Stop it with your Soufflé shortcut.

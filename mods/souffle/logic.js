@@ -125,6 +125,7 @@ export function refusal(target, seen) {
 export function sendFailure(target, code) {
   if (code === 9) return refusal(target, { app: target.app, state: "blocked" });
   if (code === 3 || code === 11) return refusal(target, null);
+  if (code === 126 || code === 127) return "The hc command of Herdr was not found. Nothing was sent.";
   if (code === 10) return `${target.name} changed at the last moment. Nothing was sent.`;
   return `${target.name} may have the text already. Look before you send it again.`;
 }

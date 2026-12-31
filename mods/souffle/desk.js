@@ -83,8 +83,9 @@ export class Desk {
         d.state = "finishing";
         d.finalizing = true;
       }
-      if (words !== undefined) d.words = words;
-      if (state || words !== undefined) cx.notify();
+      const shown = d.words;
+      d.words = words ?? shown;
+      if (state || d.words !== shown) cx.notify();
     }
   }
 
