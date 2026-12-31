@@ -16,7 +16,7 @@ Soufflé is a free and open source dictation app for the Mac. It does the listen
 
 ## Install
 
-Ask an agent in Herdr to add this mod from its GitHub address. It copies the mod, then asks which shortcuts you want. The steps for the agent are in `RECIPE.md`, "Installing it for someone".
+Ask an agent in Herdr to add this mod from its GitHub address. It checks that Soufflé is installed, open and allowed to take dictations, copies the mod, then asks which shortcuts you want. The steps for the agent are in `RECIPE.md`, "Installing it for someone".
 
 Or do it by hand:
 

@@ -4,6 +4,8 @@ Local dictation for your agents, with [Soufflé](https://usesouffle.app), the fr
 
 ![Soufflé for Herdr](preview.png)
 
+**Adding it for someone? Go to "Installing it for someone" first.** The bar does nothing without Soufflé, so check Soufflé before you copy a file.
+
 ## What you see
 
 One row, 34 px high, 12 px side padding, 8 px gaps, 12 px text, `chrome` background, 1 px `border` line on top.
@@ -39,7 +41,41 @@ One row, 34 px high, 12 px side padding, 8 px gaps, 12 px text, `chrome` backgro
 
 ## Installing it for someone
 
-You are the agent who installs it. Do not end with "it is installed": the person must choose the keys first.
+You are the agent who installs it. Do not end with "it is installed" before Soufflé answers the check and the person has chosen the keys.
+
+### 1. Check Soufflé, before you copy anything
+
+Find the app and its version. The mod calls the program inside the app, so the `souffle` command does not have to be in the PATH.
+
+```bash
+for app in "/Applications/Soufflé.app" "$HOME/Applications/Soufflé.app"; do
+  version=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$app/Contents/Info.plist" 2>/dev/null) && echo "$version $app"
+done
+```
+
+- **Nothing printed:** Soufflé is not installed. Say that the mod needs it, and offer to run `brew install --cask damione1/tap/souffle`. Without Homebrew, the person downloads it from https://usesouffle.app. Install nothing without a yes.
+- **Older than 0.24.0:** ask the person to update it from Soufflé itself. Go no further with that version: it would open its window instead of answering.
+- **Just installed:** the person opens it and finishes its setup wizard, which asks for the microphone and downloads a speech model.
+
+Then ask Soufflé if it is ready, with the path you found. This never opens the microphone. It would end a dictation that another program has in progress, so do not run it while the person dictates.
+
+```bash
+"/Applications/Soufflé.app/Contents/MacOS/souffle" dictate stop --json; echo "exit $?"
+```
+
+| Exit | Meaning | What to do |
+| --- | --- | --- |
+| 0 | Open, and the switch is on | Go on |
+| 3 | Not open | Ask the person to open it |
+| 4 | The Soufflé that is open is too old | Ask them to update it, then to open it again |
+| 5 | The switch is off, as it is by default | Ask them to turn on "Let other programs start a dictation" in Soufflé: Settings, System, Command line |
+| other | Something else | Show them the message |
+
+Last, `souffle models list --json`, with the same path, must show a model with `"installed": true`. If none is, the person downloads one in Soufflé.
+
+After each fix, check again. Never turn the switch on yourself, in the settings or in the files of Soufflé: it lets every program on the Mac start a dictation, so it is for the person to decide. If they prefer to do it later, go on, and end with what is still missing.
+
+### 2. Add the mod and choose the keys
 
 1. Copy `mods/souffle`, then compare `keys.json` with the keys the person already has.
 2. Ask which keys they want, with your question tool if you have one. Offer the ones of `keys.json` first, then keys of their own, then no keys (the bar and the command palette still work):
@@ -48,7 +84,7 @@ You are the agent who installs it. Do not end with "it is installed": the person
    - cancel: `Cmd+Alt+Shift+S`
 3. If a key is taken, by Herdr or by macOS, say what it does today and offer another one. Never replace it without a yes.
 4. Write only the chosen keys in the `global` section of `~/.config/herdr-app/keys.json`. They work at once.
-5. End with the chosen keys, where to change them, and the switch to turn on in Soufflé: Settings, System, Command line, "Let other programs start a dictation".
+5. End with the chosen keys, where to change them, and whether Soufflé is ready. If it is not, say first what is left to do: the bar does not work until then.
 
 Never start a dictation to test it: it opens the person's microphone.
 
