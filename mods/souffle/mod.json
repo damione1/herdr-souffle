@@ -4,6 +4,10 @@
   "title": "Soufflé",
   "palette": [
     { "title": "Dictate to this agent", "command": "souffle.toggle", "group": "Soufflé", "words": "voice speech microphone dictation souffle" },
+    { "title": "Dictate to conversation 1", "command": "souffle.slot1", "group": "Soufflé", "words": "voice speech shortcut slot souffle" },
+    { "title": "Dictate to conversation 2", "command": "souffle.slot2", "group": "Soufflé", "words": "voice speech shortcut slot souffle" },
+    { "title": "Dictate to conversation 3", "command": "souffle.slot3", "group": "Soufflé", "words": "voice speech shortcut slot souffle" },
+    { "title": "Dictate to conversation 4", "command": "souffle.slot4", "group": "Soufflé", "words": "voice speech shortcut slot souffle" },
     { "title": "Cancel dictation", "command": "souffle.cancel", "group": "Soufflé", "words": "voice speech discard souffle" }
   ]
 }

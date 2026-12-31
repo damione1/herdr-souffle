@@ -1,6 +1,10 @@
 {
   "global": {
-    "cmd-alt-d": "souffle.toggle",
-    "cmd-alt-shift-d": "souffle.cancel"
+    "cmd-alt-s": "souffle.toggle",
+    "cmd-alt-1": "souffle.slot1",
+    "cmd-alt-2": "souffle.slot2",
+    "cmd-alt-3": "souffle.slot3",
+    "cmd-alt-4": "souffle.slot4",
+    "cmd-alt-shift-s": "souffle.cancel"
   }
 }
