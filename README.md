@@ -14,10 +14,12 @@ Click an agent, press a key and speak. The text goes to that agent, even if you 
 
 ## Install
 
-Ask an agent in Herdr to add this mod from its GitHub address, or do it by hand:
+Ask an agent in Herdr to add this mod from its GitHub address. It copies the mod, then asks which shortcuts you want. The steps for the agent are in `RECIPE.md`, "Installing it for someone".
+
+Or do it by hand:
 
 1. Copy `mods/souffle` to `~/.config/herdr-app/mods/souffle`.
-2. Merge `keys.json` into `~/.config/herdr-app/keys.json`.
+2. Merge `keys.json` into `~/.config/herdr-app/keys.json`, with the keys you prefer. To change one later, edit the same file: it applies at once.
 
 Keep one copy of the bar in a layout. A key reaches every copy that is shown.
 

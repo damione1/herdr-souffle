@@ -37,6 +37,21 @@ One row, 34 px high, 12 px side padding, 8 px gaps, 12 px text, `chrome` backgro
 - Labels on the tied terminal: `souffle.slot` (1 to 4) and `souffle.app`.
 - `souffle dictate start --json` prints one JSON object per line: `dictation.state` (loading, recording, finalizing), `dictation.partial` (all the words so far), then the result or an error with a code: failed, not_running, too_old, not_allowed, busy, cancelled, nothing_heard, interrupted.
 
+## Installing it for someone
+
+You are the agent who installs it. Do not end with "it is installed": the person must choose the keys first.
+
+1. Copy `mods/souffle`, then compare `keys.json` with the keys the person already has.
+2. Ask which keys they want, with your question tool if you have one. Offer the ones of `keys.json` first, then keys of their own, then no keys (the bar and the command palette still work):
+   - dictate to the agent they are in: `Cmd+Alt+S`
+   - dictate to conversations 1 to 4: `Cmd+Alt+1` to `Cmd+Alt+4`
+   - cancel: `Cmd+Alt+Shift+S`
+3. If a key is taken, by Herdr or by macOS, say what it does today and offer another one. Never replace it without a yes.
+4. Write only the chosen keys in the `global` section of `~/.config/herdr-app/keys.json`. They work at once.
+5. End with the chosen keys, where to change them, and the switch to turn on in Soufflé: Settings, System, Command line, "Let other programs start a dictation".
+
+Never start a dictation to test it: it opens the person's microphone.
+
 ## Watch out
 
 - Check the version first. A Soufflé without `souffle dictate` opens its window and prints nothing.
