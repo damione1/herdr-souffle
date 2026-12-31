@@ -2,11 +2,11 @@
 
 ![The Soufflé bar at the bottom of a Herdr window, speaking to one agent while another tab is open](preview.png)
 
-**Dictate to the agent you choose. On your Mac, with no API key and no account.**
+**Local dictation for your agents. With [Soufflé](https://usesouffle.app), on your Mac, with no API key and no account.**
 
 Click an agent, press a key and speak. The text goes to that agent, even if you switch to another tab while you talk.
 
-[Soufflé](https://usesouffle.app) does the listening and the transcription. Your dictionary, snippets and rewriting styles apply as usual, and Herdr does not need access to the microphone.
+Soufflé is a free and open source dictation app for the Mac. It does the listening and the transcription, on your Mac. Your dictionary, snippets and rewriting styles apply as usual, and Herdr does not need access to the microphone.
 
 ## Requirements
 

@@ -1,6 +1,6 @@
 # Soufflé for Herdr
 
-A 34 px bar along the bottom of the window with one microphone button that names the agent you are in, and four numbers for the conversations you talk to most. Press and speak: your words are transcribed on the Mac by Soufflé and sent to that agent, even if you move to another tab meanwhile.
+Local dictation for your agents, with [Soufflé](https://usesouffle.app), the free and open source dictation app for the Mac. A 34 px bar along the bottom of the window with one microphone button that names the agent you are in, and four numbers for the conversations you talk to most. Press and speak: your words are transcribed on the Mac by Soufflé and sent to that agent, even if you move to another tab meanwhile.
 
 ![Soufflé for Herdr](preview.png)
 
