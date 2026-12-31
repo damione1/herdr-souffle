@@ -61,3 +61,7 @@ herdr-app check mods/souffle
 The tests use a fake Soufflé and a fake `hc` from `test/fakes`. They never open a microphone.
 
 Do not save a file of the installed mod during a dictation: Herdr reloads the bar, which then forgets the dictation. Stop it with your Soufflé shortcut.
+
+## License
+
+[MIT](LICENSE). Soufflé is a separate app with its own license.
