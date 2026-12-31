@@ -1,6 +1,6 @@
 # Soufflé for Herdr
 
-A 34 px bar along the bottom of the window with one microphone button that names the agent you are in. Press it and speak: your words are transcribed on the Mac by Soufflé and sent to that agent, even if you move to another tab meanwhile.
+A 34 px bar along the bottom of the window with one microphone button that names the agent you are in, and four numbers for the conversations you talk to most. Press and speak: your words are transcribed on the Mac by Soufflé and sent to that agent, even if you move to another tab meanwhile.
 
 ![Soufflé for Herdr](preview.png)
 
@@ -8,34 +8,47 @@ A 34 px bar along the bottom of the window with one microphone button that names
 
 One row, 34 px high, 12 px side padding, 8 px gaps, 12 px text, `chrome` background, 1 px `border` line on top.
 
-- **Agent focused:** a 14 px microphone in `accent` and "Dictate to api · Claude Code" (space name, then the pane's name or the program).
+- **Agent focused:** a 14 px microphone in `accent` and "Dictate to api · Claude Code" (space name, then the pane's name, the tab's name or the program). Two equal names get their tab number or their address.
 - **No agent focused:** the microphone and "Click an agent to dictate to it", both in `dim`.
-- **Recording:** an 8 px `blocked` dot pulsing from 0.4 to 1 opacity every 1.2 s, "Speaking to api · Claude Code", then "Stop and send" and "Cancel".
-- **Starting, writing, sending:** a 13 px spinner and one line in `muted`.
-- **Problem:** the microphone in `blocked`, one sentence, then "Send again" if a text is held, "Show agent" if one was chosen, and "Dismiss".
+- **At the right:** 1, 2, 3 and 4. `foreground` when tied, `dim` when free, `blocked` when its agent has quit. The tooltip names the conversation.
+- **A number clicked:** "Shortcut 2 talks to web · Codex", then "Use api · Claude Code", "Free it" and "Close".
+- **Starting:** a 13 px spinner, "Wait, Soufflé gets ready for api · Claude Code…" and "Cancel".
+- **Recording:** an 8 px `blocked` dot pulsing from 0.4 to 1 opacity every 1.2 s, "Speaking to api · Claude Code", the last words heard in `muted`, then "Stop and send" and "Cancel".
+- **Writing, sending:** the spinner and one line in `muted`.
+- **Problem:** the microphone in `blocked`, one sentence that says what to do, and "Dismiss".
+- **Text held:** the reason, the text in `muted`, then "Send", "Show agent", "Copy" and "Discard".
 
 ## How it behaves
 
-- `souffle.toggle` starts, then stops and sends. `souffle.cancel` discards. Both are in the command palette.
+- `souffle.toggle` and `souffle.slot1` to `slot4` start, then stop and send. `souffle.cancel` discards. All are in the command palette.
 - The target is fixed when the dictation starts. Changing tabs does not change it.
-- Working, idle and done agents receive the text. A blocked agent does not: the text is held with a reason.
-- If the terminal no longer runs the same agent, the text is held too.
+- It shows recording only once Soufflé says so. Before that, the same key calls the start off. After "finalizing", it does nothing.
+- One dictation at a time. The key of another conversation starts, stops and sends nothing.
+- The agent is checked before the microphone opens and again before the text leaves: same terminal, same program, not blocked. Otherwise the text is held.
+- A number whose agent is gone says so before the microphone opens. It never falls back to another agent.
+- A new dictation never drops a held text.
 - Only the dot and the spinner move.
 
 ## Built from
 
-- One mod, `mods/souffle`, docked at the bottom, size 34: `main.js` (view and states), `logic.js` (pure rules, tested with Node), `souffle.js` (the programs it runs), `mic.svg`.
-- From `herdr`: `agents focused nextCommand checking exec home run theme`. Command: `agent.focus`. Icon: `mods/workspace-chrome/spinner.svg`.
-- Programs: `/usr/libexec/PlistBuddy` for Soufflé's version, `souffle dictate start`, `stop` and `cancel`, and `hc send`.
-- `souffle dictate start` prints the text and exits with 0. Other codes: 1 failed, 3 not running, 4 too old, 5 not allowed, 6 busy (recording, or transcribing a file), 7 cancelled, 8 nothing heard, 9 interrupted by sleep.
+- One mod, `mods/souffle`, docked at the bottom, size 34: `main.js` (view), `desk.js` (one dictation and its deliveries), `logic.js` (pure rules), `souffle.js` (the programs it runs), `mic.svg`.
+- From `herdr`: `agents terminals focused nextCommand checking exec home run theme`. Command: `agent.focus`. Icon: `mods/workspace-chrome/spinner.svg`.
+- Programs: `/usr/libexec/PlistBuddy` for Soufflé's version, `souffle dictate start --json --app Herdr`, `souffle dictate stop`, and `hc get`, `send`, `label`.
+- Labels on the tied terminal: `souffle.slot` (1 to 4) and `souffle.app`.
+- `souffle dictate start --json` prints one JSON object per line: `dictation.state` (loading, recording, finalizing), `dictation.partial` (all the words so far), then the result or an error with a code: failed, not_running, too_old, not_allowed, busy, cancelled, nothing_heard, interrupted.
 
 ## Watch out
 
 - Check the version first. A Soufflé without `souffle dictate` opens its window and prints nothing.
+- `exec` answers only when the program ends. For the live words, copy the output to a named pipe and read it one line per `exec`. A terminal of `hc` would write its screen, so the words, to the disk.
+- `exec` lasts ten minutes at most. Stop the dictation before, and hold the text.
+- `souffle dictate stop` ends the dictation of any program: send it only while yours records. To cancel, end your own `start` process.
 - `hc send` always presses Enter. Never aim it at a shell.
-- `hc send` can wait a minute for a draft, so its `exec` needs a longer timeout than the default 30 s. When it fails, the text may have arrived: never resend without asking.
-- `exec` answers only when the program ends, and at most after ten minutes. There is no live text in the bar. Soufflé's own pill shows it.
-- `souffle.toggle` only reaches a copy that is shown, so the bar must be in the current layout.
+- `hc send` can wait a minute for a draft. The agent can quit meanwhile and leave a shell. `--if idle` and `--if working` protect from that. For a done agent, watch it with `hc get` and end `hc send` if it goes.
+- When `hc send` fails with a code other than 3, 9, 10 or 11, the text may have arrived: never resend without asking.
+- Run `hc send` without `HC_TERMINAL_ID`, or the message is signed with the name of the agent that started Herdr's shell.
+- `Cmd+Alt+D` hides the Dock in macOS. Do not use it.
+- A command only reaches a copy that is shown, so the bar must be in the current layout, once.
 
 ## Done when
 
@@ -44,3 +57,4 @@ One row, 34 px high, 12 px side padding, 8 px gaps, 12 px text, `chrome` backgro
 - Cancelling sends nothing.
 - With a shell focused, nothing can be started.
 - With Soufflé closed, or the setting off, the bar says so and nothing opens.
+- A number still finds its agent after the agent restarts in the same terminal.
