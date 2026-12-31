@@ -1,0 +1,22 @@
+#!/usr/bin/env node
+// Plays `hc get` and `hc send`. $STAGE/terminals.json maps an address to { app, state }, or null for a shell.
+import { appendFileSync, readFileSync } from "node:fs";
+
+const stage = process.env.STAGE;
+const read = (name) => JSON.parse(readFileSync(`${stage}/${name}.json`, "utf8"));
+const [command, ...args] = process.argv.slice(2);
+const terminals = read("terminals");
+
+if (command === "get") {
+  const address = args.at(-1);
+  if (!(address in terminals)) process.exit(3);
+  console.log(JSON.stringify({ address, status: terminals[address] }));
+}
+if (command === "send") {
+  const at = args.indexOf("--");
+  const condition = args[0] === "--if" ? args[1] : null;
+  const { code = 0, wait = 0 } = read("send");
+  await new Promise((resolve) => setTimeout(resolve, wait));
+  appendFileSync(`${stage}/sent`, `${JSON.stringify({ to: args[at - 1], condition, text: args.slice(at + 1), signed: process.env.HC_TERMINAL_ID ?? null })}\n`);
+  process.exitCode = code;
+}
