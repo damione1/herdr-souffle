@@ -1,5 +1,7 @@
 # Soufflé for Herdr
 
+![The Soufflé bar at the bottom of a Herdr window, speaking to one agent while another tab is open](preview.png)
+
 **Dictate to the agent you choose. On your Mac, with no API key and no account.**
 
 Click an agent, press a key and speak. The text goes to that agent, even if you switch to another tab while you talk.
